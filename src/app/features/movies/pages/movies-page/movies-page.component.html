@@ -1,0 +1,19 @@
+<section class="movies-page">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">Explore</span>
+      <h1>Movies</h1>
+    </div>
+    <app-search-bar (searchChange)="searchMovies($event)" />
+  </div>
+
+  @if (movies().length) {
+    <div class="movie-grid">
+      @for (movie of movies(); track movie.id) {
+        <app-movie-card [movie]="movie" />
+      }
+    </div>
+  } @else {
+    <app-empty-state title="No matching movies" [description]="error() || 'Try a different movie, language, or genre.'" />
+  }
+</section>

@@ -1,0 +1,29 @@
+<section class="profile-page">
+  @if (user(); as currentUser) {
+    <div class="profile-header">
+      <div>
+        <span class="eyebrow">Profile</span>
+        <h1>{{ currentUser.name }}</h1>
+        <p>{{ currentUser.email }} • {{ currentUser.city }}</p>
+      </div>
+      <a routerLink="/movies">Book more tickets</a>
+    </div>
+
+    <section class="panel">
+      <h2>Booking history</h2>
+      @if (bookings().length) {
+        <div class="history-list">
+          @for (booking of bookings(); track booking._id) {
+            <article>
+              <strong>{{ booking.movie.title }}</strong>
+              <span>{{ booking.theater.name }} • {{ booking.show.startsAt | date: 'medium' }}</span>
+              <span>{{ booking.seats.join(', ') }} • ₹{{ booking.totalAmount }} • {{ booking.status }}</span>
+            </article>
+          }
+        </div>
+      } @else {
+        <p>No bookings yet. Your confirmed tickets will appear here.</p>
+      }
+    </section>
+  }
+</section>

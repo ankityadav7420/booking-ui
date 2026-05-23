@@ -1,0 +1,152 @@
+.booking-page {
+  display: grid;
+  gap: 24px;
+  padding: 32px clamp(16px, 4vw, 56px) 56px;
+}
+
+.booking-header {
+  align-items: end;
+  background: #111827;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  min-height: 190px;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.booking-header img {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  object-fit: cover;
+  width: 120px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+p,
+dd,
+dt {
+  color: var(--muted);
+}
+
+.back-link {
+  color: var(--accent);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.booking-grid {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr) minmax(280px, 0.45fr);
+}
+
+.panel,
+.summary {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+
+.theatre-list,
+.theatre {
+  display: grid;
+  gap: 16px;
+}
+
+.theatre {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.theatre:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.show-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.show-list button {
+  background: #fff;
+  border: 1px solid #bfd6ca;
+  border-radius: 8px;
+  color: var(--success);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+}
+
+.show-list button.selected {
+  background: #e8fff7;
+  border-color: var(--success);
+}
+
+dl {
+  display: grid;
+  gap: 14px;
+}
+
+dl div {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+dd {
+  color: var(--ink);
+  font-weight: 800;
+  text-align: right;
+}
+
+.error {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.summary button {
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  padding: 14px 16px;
+}
+
+.summary button:disabled {
+  background: #cad1dd;
+  cursor: not-allowed;
+}
+
+.missing {
+  padding: 56px;
+}
+
+@media (max-width: 1100px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}

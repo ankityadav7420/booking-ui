@@ -1,0 +1,81 @@
+.navbar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 20px;
+  grid-template-columns: auto 1fr auto;
+  min-height: 72px;
+  padding: 0 clamp(16px, 4vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand,
+.nav-links,
+.nav-actions {
+  align-items: center;
+  display: flex;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 800;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  background: var(--accent);
+  border-radius: 8px;
+  color: #fff;
+  display: grid;
+  height: 36px;
+  place-items: center;
+  width: 36px;
+}
+
+.nav-links {
+  gap: 10px;
+  justify-content: center;
+}
+
+.nav-links a,
+.account {
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+.nav-links a.active,
+.nav-links a:hover,
+.account {
+  color: var(--ink);
+}
+
+.nav-actions {
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.city {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    padding-bottom: 14px;
+    padding-top: 14px;
+  }
+
+  .nav-links,
+  .nav-actions {
+    justify-content: flex-start;
+  }
+}

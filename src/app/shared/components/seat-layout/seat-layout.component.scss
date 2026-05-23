@@ -1,0 +1,93 @@
+.seat-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.screen {
+  background: linear-gradient(90deg, transparent, #b8d8ff, transparent);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 800;
+  height: 34px;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(12, minmax(34px, 1fr));
+}
+
+.seat {
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid #9fd5c8;
+  border-radius: 8px;
+  color: #15745f;
+  cursor: pointer;
+  font-weight: 800;
+  min-width: 0;
+}
+
+.seat.platinum {
+  border-color: #7fb5ff;
+  color: #1d64b7;
+}
+
+.seat.recliner {
+  border-color: #e6b15f;
+  color: #98620d;
+}
+
+.seat.selected {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.seat.booked {
+  background: #e9edf3;
+  border-color: #d8dee8;
+  color: #8d98aa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(34px, 1fr));
+  }
+}
+
+.legend {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.legend span {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+i {
+  border-radius: 4px;
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+}
+
+.available {
+  border: 1px solid #9fd5c8;
+}
+
+.selected-dot {
+  background: var(--success);
+}
+
+.booked-dot {
+  background: #d8dee8;
+}

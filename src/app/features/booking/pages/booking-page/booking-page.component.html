@@ -1,0 +1,70 @@
+@if (movie(); as selectedMovie) {
+  <section class="booking-page">
+    <div class="booking-header">
+      <div>
+        <a routerLink="/movies" class="back-link">Back to movies</a>
+        <h1>{{ selectedMovie.title }}</h1>
+        <p>{{ selectedMovie.language }} • {{ selectedMovie.format }}</p>
+      </div>
+      <img [src]="selectedMovie.posterUrl" [alt]="selectedMovie.title + ' poster'" />
+    </div>
+
+    <div class="booking-grid">
+      <section class="panel">
+        <h2>Select showtime</h2>
+        <div class="theatre-list">
+          @for (theatre of theatres(); track theatre.id) {
+            <article class="theatre">
+              <div>
+                <h3>{{ theatre.name }}</h3>
+                <p>{{ theatre.area }} @if (theatre.city) { • {{ theatre.city }} }</p>
+              </div>
+              <div class="show-list">
+                @for (show of theatre.showTimes; track show.id) {
+                  <button
+                    type="button"
+                    [class.selected]="selectedShow()?.id === show.id"
+                    (click)="chooseShow(theatre, show)"
+                  >
+                    <strong>{{ show.startsAt }}</strong>
+                    <span>₹{{ show.price }}</span>
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Select seats</h2>
+        @if (seatMap().length) {
+          <app-seat-layout [seatMap]="seatMap()" [prices]="selectedShow()?.prices" (seatsChange)="selectedSeats.set($event)" />
+        } @else {
+          <p>{{ error() || 'Loading seat map...' }}</p>
+        }
+      </section>
+
+      <aside class="summary">
+        <h2>Booking summary</h2>
+        <dl>
+          <div><dt>Theatre</dt><dd>{{ selectedTheatre()?.name || '-' }}</dd></div>
+          <div><dt>Show</dt><dd>{{ selectedShow()?.startsAt || '-' }}</dd></div>
+          <div><dt>Seats</dt><dd>{{ selectedSeats().join(', ') || 'Select seats' }}</dd></div>
+          <div><dt>Subtotal</dt><dd>₹{{ subtotal() }}</dd></div>
+        </dl>
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+        <button type="button" [disabled]="!selectedSeats().length || isHolding()" (click)="continueToCheckout()">
+          {{ isHolding() ? 'Holding seats...' : 'Continue' }}
+        </button>
+      </aside>
+    </div>
+  </section>
+} @else {
+  <section class="missing">
+    <h1>Movie not found</h1>
+    <a routerLink="/movies">Back to movies</a>
+  </section>
+}

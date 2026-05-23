@@ -1,0 +1,121 @@
+.checkout-page {
+  padding: 36px clamp(16px, 4vw, 56px) 56px;
+}
+
+.checkout-grid {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.55fr);
+}
+
+.panel,
+.success {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.success {
+  margin: 0 auto;
+  max-width: 620px;
+  text-align: center;
+}
+
+h1,
+h2,
+p,
+dl {
+  margin: 0;
+}
+
+h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+p,
+dt {
+  color: var(--muted);
+}
+
+dl {
+  display: grid;
+  gap: 14px;
+}
+
+dl div {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+dd {
+  color: var(--ink);
+  font-weight: 900;
+  margin: 0;
+  text-align: right;
+}
+
+.total {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.method-list {
+  display: grid;
+  gap: 10px;
+}
+
+.method-list button {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.method-list button.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(235, 75, 92, 0.12);
+}
+
+.pay-button,
+.success a {
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+.pay-button:disabled {
+  background: #cad1dd;
+}
+
+.error {
+  color: var(--accent);
+  font-weight: 800;
+  margin: 0;
+}
+
+.ticket-id {
+  color: var(--success);
+  font-weight: 900;
+}
+
+@media (max-width: 820px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

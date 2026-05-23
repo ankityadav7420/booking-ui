@@ -1,0 +1,61 @@
+<section class="checkout-page">
+  @if (receipt(); as paidBooking) {
+    <article class="success">
+      <span class="ticket-id">{{ paidBooking.bookingCode }}</span>
+      <h1>Booking confirmed</h1>
+      <p>{{ paidBooking.movie.title }} at {{ paidBooking.theater.name }}</p>
+      <dl>
+        <div><dt>Show</dt><dd>{{ paidBooking.show.startsAt | date: 'medium' }}</dd></div>
+        <div><dt>Seats</dt><dd>{{ paidBooking.seats.join(', ') }}</dd></div>
+        <div><dt>Total paid</dt><dd>₹{{ paidBooking.totalAmount }}</dd></div>
+      </dl>
+      <a routerLink="/profile">View booking history</a>
+    </article>
+  } @else if (draft(); as booking) {
+    <div class="checkout-grid">
+      <section class="panel">
+        <h1>Checkout</h1>
+        <dl>
+          <div><dt>Movie</dt><dd>{{ booking.movie.title }}</dd></div>
+          <div><dt>Theatre</dt><dd>{{ booking.theatre.name }}</dd></div>
+          <div><dt>Show</dt><dd>{{ booking.showTime.startsAt }}</dd></div>
+          <div><dt>Seats</dt><dd>{{ booking.seats.join(', ') }}</dd></div>
+          @if (holdExpiresAt(); as expiresAt) {
+            <div><dt>Hold expires</dt><dd>{{ expiresAt | date: 'shortTime' }}</dd></div>
+          }
+          <div><dt>Tickets</dt><dd>₹{{ booking.amount || 0 }}</dd></div>
+          <div><dt>Convenience fee</dt><dd>₹{{ booking.convenienceFee || 0 }}</dd></div>
+          <div class="total"><dt>Total</dt><dd>₹{{ booking.totalAmount || 0 }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Payment method</h2>
+        <div class="method-list">
+          @for (method of paymentMethods; track method.id) {
+            <button
+              type="button"
+              [class.selected]="selectedMethodId() === method.id"
+              (click)="selectedMethodId.set(method.id)"
+            >
+              <strong>{{ method.label }}</strong>
+              <span>{{ method.maskedValue }}</span>
+            </button>
+          }
+        </div>
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+        <button class="pay-button" type="button" [disabled]="isPaying()" (click)="confirmPayment()">
+          {{ isPaying() ? 'Verifying...' : 'Pay now' }}
+        </button>
+      </section>
+    </div>
+  } @else {
+    <article class="success">
+      <h1>No active booking</h1>
+      <p>Choose a movie and seats to start checkout.</p>
+      <a routerLink="/movies">Browse movies</a>
+    </article>
+  }
+</section>

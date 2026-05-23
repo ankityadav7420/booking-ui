@@ -1,0 +1,58 @@
+.movie-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.poster-link {
+  aspect-ratio: 3 / 4;
+  background: var(--surface-strong);
+  display: block;
+  overflow: hidden;
+}
+
+img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+  width: 100%;
+}
+
+.movie-card:hover img {
+  transform: scale(1.035);
+}
+
+.movie-copy {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+
+.rating {
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.rating span,
+p {
+  color: var(--muted);
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.book-link,
+.release-label {
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: none;
+}

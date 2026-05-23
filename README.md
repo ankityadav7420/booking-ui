@@ -7,8 +7,10 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
+
+API requests to `/api` and `/health` are proxied to the backend at `http://127.0.0.1:5001` (see `proxy.conf.json`). Start the backend from `../bookings` with `npm run dev` before using the app.
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 

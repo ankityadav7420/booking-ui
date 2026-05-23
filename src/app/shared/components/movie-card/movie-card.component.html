@@ -1,0 +1,16 @@
+<article class="movie-card">
+  <a [routerLink]="['/movies', movie.id]" class="poster-link" [attr.aria-label]="'View ' + movie.title">
+    <img [src]="movie.posterUrl" [alt]="movie.title + ' poster'" />
+  </a>
+
+  <div class="movie-copy">
+    <div class="rating">★ {{ movie.rating }} <span>{{ movie.votes }} votes</span></div>
+    <h3>{{ movie.title }}</h3>
+    <p>{{ movie.language }} • {{ movie.durationMinutes | duration }}</p>
+    @if (movie.status === 'running') {
+      <a class="book-link" [routerLink]="['/booking', movie.id]">Book tickets</a>
+    } @else {
+      <span class="release-label">{{ movie.releaseLabel }}</span>
+    }
+  </div>
+</article>

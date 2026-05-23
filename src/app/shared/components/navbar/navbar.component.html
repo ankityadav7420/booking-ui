@@ -1,0 +1,21 @@
+<header class="navbar">
+  <a class="brand" routerLink="/" aria-label="ShowSpot home">
+    <span class="brand-mark">S</span>
+    <span>{{ appName }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/movies" routerLinkActive="active">Movies</a>
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="city">{{ city }}</span>
+    @if (user(); as currentUser) {
+      <a class="account" routerLink="/profile">{{ currentUser.name }}</a>
+    } @else {
+      <a class="account" routerLink="/login">Sign in</a>
+    }
+  </div>
+</header>

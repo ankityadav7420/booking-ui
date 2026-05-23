@@ -1,0 +1,25 @@
+<section class="seat-layout" aria-label="Seat layout">
+  <div class="screen">Screen</div>
+
+  <div class="grid">
+    @for (seat of seats(); track seat.id) {
+      <button
+        type="button"
+        class="seat {{ seat.type }}"
+        [class.selected]="isSelected(seat)"
+        [class.booked]="seat.status !== 'available'"
+        [disabled]="seat.status !== 'available'"
+        (click)="toggleSeat(seat)"
+        [attr.title]="seat.type + ' - ₹' + priceFor(seat.type)"
+      >
+        {{ seat.id }}
+      </button>
+    }
+  </div>
+
+  <div class="legend">
+    <span><i class="available"></i>Available</span>
+    <span><i class="selected-dot"></i>Selected</span>
+    <span><i class="booked-dot"></i>Held/booked</span>
+  </div>
+</section>

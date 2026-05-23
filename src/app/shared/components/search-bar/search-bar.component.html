@@ -1,0 +1,4 @@
+<label class="search-bar">
+  <span>Search</span>
+  <input type="search" placeholder="Movies, languages, genres" (input)="searchChange.emit($any($event.target).value)" />
+</label>

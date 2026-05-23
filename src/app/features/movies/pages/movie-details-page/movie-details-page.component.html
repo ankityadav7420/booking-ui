@@ -1,0 +1,39 @@
+@if (movie(); as selectedMovie) {
+  <section class="details-hero" [style.background-image]="'linear-gradient(90deg, rgba(9, 16, 28, .92), rgba(9, 16, 28, .4)), url(' + selectedMovie.backdropUrl + ')'">
+    <img [src]="selectedMovie.posterUrl" [alt]="selectedMovie.title + ' poster'" />
+    <div class="copy">
+      <span class="eyebrow">{{ selectedMovie.releaseLabel }}</span>
+      <h1>{{ selectedMovie.title }}</h1>
+      <p>{{ selectedMovie.synopsis }}</p>
+      <div class="meta">
+        <span>★ {{ selectedMovie.rating }}/10</span>
+        <span>{{ selectedMovie.durationMinutes | duration }}</span>
+        <span>{{ selectedMovie.language }}</span>
+        <span>{{ selectedMovie.certification }}</span>
+      </div>
+      @if (selectedMovie.status === 'running') {
+        <a class="primary-button" [routerLink]="['/booking', selectedMovie.id]">Book tickets</a>
+      }
+    </div>
+  </section>
+
+  <section class="details-body">
+    <div>
+      <h2>About the movie</h2>
+      <p>{{ selectedMovie.synopsis }}</p>
+    </div>
+    <div>
+      <h2>Cast</h2>
+      <div class="cast-list">
+        @for (member of selectedMovie.cast; track member) {
+          <span>{{ member }}</span>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="missing">
+    <h1>Movie not found</h1>
+    <a routerLink="/movies">Back to movies</a>
+  </section>
+}

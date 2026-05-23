@@ -1,0 +1,26 @@
+.search-bar {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  max-width: 520px;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+input {
+  border: 0;
+  color: var(--ink);
+  flex: 1;
+  font: inherit;
+  min-width: 120px;
+  outline: 0;
+}

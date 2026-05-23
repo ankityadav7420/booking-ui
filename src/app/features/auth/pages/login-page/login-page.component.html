@@ -1,0 +1,19 @@
+<section class="login-card">
+  <span class="brand-mark">S</span>
+  <h1>Sign in</h1>
+  <p>Use the demo account to continue your movie booking flow.</p>
+  <label>
+    Email or mobile
+    <input type="text" [ngModel]="emailOrMobile()" (ngModelChange)="emailOrMobile.set($event)" />
+  </label>
+  <label>
+    Password
+    <input type="password" [ngModel]="password()" (ngModelChange)="password.set($event)" />
+  </label>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <button type="button" [disabled]="isSigningIn()" (click)="signIn()">
+    {{ isSigningIn() ? 'Signing in...' : 'Continue' }}
+  </button>
+</section>

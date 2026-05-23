@@ -1,0 +1,60 @@
+@if (featuredMovie(); as movie) {
+  <section class="hero" [style.background-image]="'linear-gradient(90deg, rgba(9, 16, 28, .88), rgba(9, 16, 28, .44)), url(' + movie.backdropUrl + ')'">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ movie.releaseLabel }}</span>
+      <h1>{{ movie.title }}</h1>
+      <p>{{ movie.synopsis }}</p>
+      <div class="hero-actions">
+        @if (movie.status === 'running') {
+          <a class="primary-button" [routerLink]="['/booking', movie.id]">Book tickets</a>
+        }
+        <a class="secondary-button" [routerLink]="['/movies', movie.id]">View details</a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="hero hero-empty">
+    <div class="hero-copy">
+      <span class="eyebrow">Backend</span>
+      <h1>Movies loading</h1>
+      <p>{{ error() || 'Fetching movies from your booking backend.' }}</p>
+    </div>
+  </section>
+}
+
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Recommended</span>
+      <h2>Now showing near you</h2>
+    </div>
+    <app-search-bar (searchChange)="searchMovies($event)" />
+  </div>
+
+  <div class="city-list">
+    @for (city of cities(); track city) {
+      <button type="button" [class.selected]="selectedCity() === city" (click)="selectCity(city)">{{ city }}</button>
+    }
+  </div>
+
+  <div class="movie-grid">
+    @for (recommendedMovie of movies(); track recommendedMovie.id) {
+      <app-movie-card [movie]="recommendedMovie" />
+    }
+  </div>
+
+  @if (upcomingMovies().length) {
+    <div class="section-heading compact">
+      <div>
+        <span class="eyebrow">Coming soon</span>
+        <h2>Upcoming releases</h2>
+      </div>
+    </div>
+
+    <div class="movie-grid">
+      @for (upcomingMovie of upcomingMovies(); track upcomingMovie.id) {
+        <app-movie-card [movie]="upcomingMovie" />
+      }
+    </div>
+  }
+</section>
