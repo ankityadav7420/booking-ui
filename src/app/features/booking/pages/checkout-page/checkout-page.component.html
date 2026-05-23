@@ -30,24 +30,13 @@
       </section>
 
       <section class="panel">
-        <h2>Payment method</h2>
-        <div class="method-list">
-          @for (method of paymentMethods; track method.id) {
-            <button
-              type="button"
-              [class.selected]="selectedMethodId() === method.id"
-              (click)="selectedMethodId.set(method.id)"
-            >
-              <strong>{{ method.label }}</strong>
-              <span>{{ method.maskedValue }}</span>
-            </button>
-          }
-        </div>
+        <h2>Payment</h2>
+        <p class="payment-note">Pay securely with Razorpay (UPI, cards, netbanking, wallets).</p>
         @if (error()) {
           <p class="error">{{ error() }}</p>
         }
         <button class="pay-button" type="button" [disabled]="isPaying()" (click)="confirmPayment()">
-          {{ isPaying() ? 'Verifying...' : 'Pay now' }}
+          {{ isPaying() ? 'Processing...' : 'Pay with Razorpay' }}
         </button>
       </section>
     </div>

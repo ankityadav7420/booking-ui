@@ -1,12 +1,22 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { map, switchMap, tap } from 'rxjs';
-import { BackendBooking, BookingDraft, HoldSeatsResponse, PaymentOrderResponse } from '../models/booking.model';
+import { catchError, map, switchMap, tap, throwError } from 'rxjs';
+import {
+  BackendBooking,
+  BookingDraft,
+  HoldSeatsResponse,
+  PaymentOrderResponse,
+  PaymentVerifyPayload,
+} from '../models/booking.model';
 import { BackendSeat } from '../models/theatre.model';
 import { ApiService } from './api.service';
+import { AuthService } from './auth.service';
+import { RazorpayService } from './razorpay.service';
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
   private readonly apiService = inject(ApiService);
+  private readonly authService = inject(AuthService);
+  private readonly razorpayService = inject(RazorpayService);
   private readonly draft = signal<BookingDraft | null>(null);
   private readonly lastConfirmedBooking = signal<BackendBooking | null>(null);
 
@@ -41,7 +51,34 @@ export class BookingService {
 
   payBooking(bookingId: string) {
     return this.apiService.post<PaymentOrderResponse>('/api/payments/create-order', { bookingId }).pipe(
-      switchMap((order) => this.apiService.post<BackendBooking>('/api/payments/verify', order.dummySuccessPayload)),
+      switchMap((order) =>
+        this.razorpayService
+          .openCheckout({
+            key: order.checkout.key,
+            amount: order.checkout.amount,
+            currency: order.checkout.currency,
+            orderId: order.checkout.orderId,
+            name: order.checkout.name,
+            description: order.checkout.description,
+            prefill: this.buildPrefill(),
+          })
+          .pipe(
+            map(
+              (response): PaymentVerifyPayload => ({
+                providerOrderId: response.razorpay_order_id,
+                providerPaymentId: response.razorpay_payment_id,
+                providerSignature: response.razorpay_signature,
+              }),
+            ),
+            catchError((error) =>
+              this.apiService.post('/api/payments/fail', { providerOrderId: order.checkout.orderId }).pipe(
+                tap(() => this.draft.set(null)),
+                switchMap(() => throwError(() => error)),
+              ),
+            ),
+            switchMap((payload) => this.apiService.post<BackendBooking>('/api/payments/verify', payload)),
+          ),
+      ),
       tap((booking) => {
         this.lastConfirmedBooking.set(booking);
         this.draft.set(null);
@@ -57,5 +94,18 @@ export class BookingService {
     return this.getMyBookings().pipe(
       map((bookings) => bookings.find((booking) => booking.status === 'confirmed') ?? bookings[0] ?? null),
     );
+  }
+
+  private buildPrefill() {
+    const user = this.authService.currentUser();
+    if (!user) {
+      return undefined;
+    }
+
+    return {
+      name: user.name,
+      email: user.email,
+      contact: user.mobile,
+    };
   }
 }

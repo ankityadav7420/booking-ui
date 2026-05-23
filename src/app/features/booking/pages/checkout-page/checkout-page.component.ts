@@ -18,12 +18,6 @@ export class CheckoutPageComponent {
   private readonly bookingService = inject(BookingService);
 
   protected readonly draft = this.bookingService.currentDraft;
-  protected readonly paymentMethods = [
-    { id: 'dummy', label: 'Dummy Razorpay', maskedValue: 'Backend simulated payment' },
-    { id: 'upi', label: 'UPI', maskedValue: 'Demo only' },
-    { id: 'card', label: 'Card', maskedValue: 'Demo only' },
-  ];
-  protected readonly selectedMethodId = signal(this.paymentMethods[0].id);
   protected readonly receipt = signal<BackendBooking | null>(this.bookingService.confirmedBooking());
   protected readonly error = signal('');
   protected readonly isPaying = signal(false);
@@ -45,12 +39,15 @@ export class CheckoutPageComponent {
     }
 
     this.isPaying.set(true);
+    this.error.set('');
+
     this.bookingService
       .payBooking(draft.bookingId)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         catchError((error) => {
-          this.error.set(error?.error?.message ?? 'Payment verification failed. Try holding the seats again.');
+          const message = error?.error?.message ?? error?.message ?? 'Payment failed. Please select seats again.';
+          this.error.set(message);
           this.isPaying.set(false);
           return of(null);
         }),
@@ -58,6 +55,7 @@ export class CheckoutPageComponent {
       .subscribe((booking) => {
         if (booking) {
           this.receipt.set(booking);
+          this.isPaying.set(false);
         }
       });
   }

@@ -39,22 +39,26 @@ export interface HoldSeatsResponse {
   message: string;
 }
 
+export interface PaymentCheckout {
+  key: string;
+  amount: number;
+  currency: string;
+  orderId: string;
+  name: string;
+  description: string;
+}
+
 export interface PaymentOrderResponse {
   payment: {
     _id: string;
     providerOrderId: string;
     amount: number;
   };
-  checkout: {
-    amount: number;
-    currency: string;
-    orderId: string;
-    name: string;
-    description: string;
-  };
-  dummySuccessPayload: {
-    providerOrderId: string;
-    providerPaymentId: string;
-    providerSignature: string;
-  };
+  checkout: PaymentCheckout;
+}
+
+export interface PaymentVerifyPayload {
+  providerOrderId: string;
+  providerPaymentId: string;
+  providerSignature: string;
 }
